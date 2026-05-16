@@ -4,14 +4,27 @@ const GlobalStyle = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body, #root { height: 100%; }
-    body { background: #07070e; font-family: 'DM Sans', sans-serif; color: #e8e0d5; }
+    html { height: 100%; }
+    body {
+      min-height: 100%;
+      font-family: 'DM Sans', sans-serif;
+      color: #3d1525;
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(255,140,80,0.38) 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 12%, rgba(255,180,160,0.42) 0%, transparent 38%),
+        radial-gradient(ellipse at 72% 82%, rgba(200,70,110,0.28) 0%, transparent 44%),
+        radial-gradient(ellipse at 25% 75%, rgba(255,110,70,0.22) 0%, transparent 40%),
+        radial-gradient(ellipse at 55% 50%, rgba(240,160,130,0.18) 0%, transparent 55%),
+        linear-gradient(155deg, #f7e5d4 0%, #f0cdc8 38%, #d48898 65%, #a84060 100%);
+      background-attachment: fixed;
+    }
+    #root { position: relative; }
     ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: #0f0f1a; }
-    ::-webkit-scrollbar-thumb { background: #c9a96e55; border-radius: 2px; }
+    ::-webkit-scrollbar-track { background: rgba(255,220,210,0.4); }
+    ::-webkit-scrollbar-thumb { background: #c9a96e88; border-radius: 2px; }
     @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
     @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-    @keyframes pulseGlow { 0%,100%{box-shadow:0 0 12px #c9a96e33} 50%{box-shadow:0 0 28px #c9a96e77} }
+    @keyframes pulseGlow { 0%,100%{box-shadow:0 0 12px #c9a96e55} 50%{box-shadow:0 0 28px #c9a96e99} }
     @keyframes spin { to{transform:rotate(360deg)} }
     @keyframes floatDot { 0%,100%{transform:translateY(0);opacity:.4} 50%{transform:translateY(-7px);opacity:1} }
     @keyframes scanLine { 0%{top:0} 100%{top:100%} }
@@ -26,42 +39,61 @@ const GlobalStyle = () => (
     .btn-primary {
       background: linear-gradient(135deg,#c9a96e,#e8c87a,#c9a96e);
       background-size:200% 200%; animation:gradShift 3s ease infinite;
-      border:none; border-radius:14px; color:#07070e;
+      border:none; border-radius:14px; color:#fff8f0;
       font-family:'DM Sans',sans-serif; font-weight:600; font-size:15px;
       padding:14px 28px; cursor:pointer; width:100%;
       transition:transform .2s,box-shadow .2s;
     }
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px #c9a96e44;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px #c9a96e66;}
     .btn-primary:active{transform:translateY(0);}
     .btn-primary:disabled{opacity:.5;cursor:not-allowed;animation:none;background:#c9a96e;}
     .btn-ghost {
-      background:transparent; border:1px solid #2a2535; border-radius:14px;
-      color:#9e94a8; font-family:'DM Sans',sans-serif; font-size:14px;
+      background: rgba(255,248,244,0.6);
+      border: 1px solid rgba(160,55,75,0.25);
+      border-radius:14px; color:#7a4050;
+      font-family:'DM Sans',sans-serif; font-size:14px;
       padding:12px 22px; cursor:pointer; width:100%; transition:all .2s;
     }
-    .btn-ghost:hover{border-color:#c9a96e55;color:#e8e0d5;}
-    .card { background:#0f0f1a; border:1px solid #1e1b2e; border-radius:20px; overflow:hidden; transition:transform .25s,box-shadow .25s; }
-    .card:hover{transform:translateY(-3px);box-shadow:0 12px 40px #00000066;}
+    .btn-ghost:hover{border-color:#c9a96e88;color:#3d1525;background:rgba(255,248,244,0.85);}
+    .card {
+      background: rgba(255,248,244,0.82);
+      border: 1px solid rgba(160,55,75,0.14);
+      border-radius:20px; overflow:hidden;
+      backdrop-filter: blur(8px);
+      transition:transform .25s,box-shadow .25s;
+    }
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(168,64,96,0.18);}
     .card-pressable{cursor:pointer;}
-    input,textarea { background:#0f0f1a; border:1px solid #2a2535; border-radius:12px; color:#e8e0d5; font-family:'DM Sans',sans-serif; font-size:14px; padding:13px 16px; width:100%; transition:border-color .2s; outline:none; }
-    input:focus,textarea:focus{border-color:#c9a96e66;}
-    input::placeholder,textarea::placeholder{color:#4a4458;}
-    .tab-btn { background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 14px; border-radius:12px; transition:all .25s; color:#6b6578; }
+    input,textarea {
+      background: rgba(255,248,244,0.85);
+      border: 1px solid rgba(160,55,75,0.22);
+      border-radius:12px; color:#3d1525;
+      font-family:'DM Sans',sans-serif; font-size:14px;
+      padding:13px 16px; width:100%; transition:border-color .2s; outline:none;
+    }
+    input:focus,textarea:focus{border-color:#c9a96e99;}
+    input::placeholder,textarea::placeholder{color:#b89098;}
+    .tab-btn {
+      background:none; border:none; cursor:pointer;
+      display:flex; flex-direction:column; align-items:center;
+      gap:4px; padding:8px 14px; border-radius:12px;
+      transition:all .25s; color:#9a6070;
+    }
     .tab-btn.active{color:#c9a96e;}
-    .tab-btn:hover:not(.active){color:#9e94a8;}
+    .tab-btn:hover:not(.active){color:#7a4050;}
     .msg-bubble { max-width:72%; padding:11px 15px; border-radius:18px; font-size:14px; line-height:1.55; animation:fadeUp .25s ease forwards; }
-    .msg-bubble.sent { background:linear-gradient(135deg,#c9a96e22,#c9a96e33); border:1px solid #c9a96e44; border-bottom-right-radius:4px; align-self:flex-end; }
-    .msg-bubble.recv { background:#1a1726; border:1px solid #2a2535; border-bottom-left-radius:4px; align-self:flex-start; }
+    .msg-bubble.sent { background:linear-gradient(135deg,#c9a96e33,#c9a96e55); border:1px solid #c9a96e66; border-bottom-right-radius:4px; align-self:flex-end; color:#3d1525; }
+    .msg-bubble.recv { background:rgba(255,240,235,0.9); border:1px solid rgba(160,55,75,0.18); border-bottom-left-radius:4px; align-self:flex-start; color:#3d1525; }
     .scanner-overlay { position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit; }
     .scanner-overlay::after { content:''; position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,#c9a96e,transparent); animation:scanLine 2.5s linear infinite; }
-    .badge-chip { display:inline-flex; align-items:center; gap:5px; background:#1a1726; border:1px solid #2a2535; border-radius:99px; padding:4px 10px; font-size:11px; color:#c9a96e; font-weight:500; }
+    .badge-chip { display:inline-flex; align-items:center; gap:5px; background:rgba(255,235,220,0.8); border:1px solid rgba(160,55,75,0.22); border-radius:99px; padding:4px 10px; font-size:11px; color:#a84060; font-weight:500; }
     .nav-indicator { width:4px;height:4px;background:#c9a96e;border-radius:50%;margin:0 auto; }
     .story-card { flex-shrink:0; width:170px; border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .2s; }
     .story-card:hover{transform:scale(1.03);}
-    .search-result-item { display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:14px; cursor:pointer; border:1px solid #1e1b2e; background:#0f0f1a; transition:all .2s; }
-    .search-result-item:hover{border-color:#c9a96e33;}
-    .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,.85); display:flex;align-items:flex-end;justify-content:center; z-index:1000; animation:fadeIn .2s ease; }
-    .modal-sheet { background:#0f0f1a; border:1px solid #2a2535; border-radius:24px 24px 0 0; padding:24px 24px 44px; width:100%; max-width:440px; animation:slideUp .35s cubic-bezier(.16,1,.3,1); }
+    .search-result-item { display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:14px; cursor:pointer; border:1px solid rgba(160,55,75,0.14); background:rgba(255,248,244,0.82); backdrop-filter:blur(6px); transition:all .2s; }
+    .search-result-item:hover{border-color:#c9a96e66;background:rgba(255,248,244,0.95);}
+    .modal-overlay { position:fixed;inset:0;background:rgba(80,20,30,.55);backdrop-filter:blur(6px); display:flex;align-items:flex-end;justify-content:center; z-index:1000; animation:fadeIn .2s ease; }
+    .modal-sheet { background:rgba(255,245,240,0.97); border:1px solid rgba(160,55,75,0.2); border-radius:24px 24px 0 0; padding:24px 24px 44px; width:100%; max-width:440px; animation:slideUp .35s cubic-bezier(.16,1,.3,1); }
   `}</style>
 );
 
@@ -97,10 +129,40 @@ const Icon = ({ name, size = 22, color = "currentColor" }: { name: string; size?
   return icons[name] || <svg width={size} height={size} />;
 };
 
-const trustTier = (s: number) => s >= 80 ? { label: "Trusted", color: "#4ade80" } : s >= 50 ? { label: "Standard", color: "#c9a96e" } : s >= 20 ? { label: "Risky", color: "#f97316" } : { label: "Restricted", color: "#ef4444" };
-const confColor = (v: number) => v >= 80 ? "#4ade80" : v >= 60 ? "#c9a96e" : "#f97316";
+// ─── THEME TOKENS ─────────────────────────────────────────────────────────────
+const C = {
+  // Cards / surfaces
+  card:      "rgba(255,248,244,0.84)",
+  cardAlt:   "rgba(255,243,238,0.72)",
+  cardInner: "rgba(255,238,230,0.90)",
+  // Borders
+  border:    "rgba(160,55,75,0.14)",
+  borderMid: "rgba(160,55,75,0.22)",
+  borderHi:  "rgba(160,55,75,0.35)",
+  // Text
+  text:      "#3d1525",
+  textSec:   "#7a4050",
+  textMut:   "#9a6070",
+  textDim:   "#b89098",
+  // Accent
+  gold:      "#c9a96e",
+  goldBg:    "rgba(201,169,110,0.12)",
+  goldBdr:   "rgba(201,169,110,0.3)",
+  // Semantic
+  green:     "#2d9e60",
+  greenBg:   "rgba(45,158,96,0.12)",
+  greenBdr:  "rgba(45,158,96,0.35)",
+  red:       "#c93050",
+  redBg:     "rgba(201,48,80,0.10)",
+  redBdr:    "rgba(201,48,80,0.3)",
+  // Nav
+  nav:       "rgba(255,240,233,0.95)",
+};
 
-const ITEM_COLORS: Record<string, string> = { portrait: "#8b6f47", military: "#4a6741", album: "#6b5b9e", jewelry: "#9e5b6b", documents: "#5b7a9e", heirloom: "#9e8b5b" };
+const trustTier = (s: number) => s >= 80 ? { label: "Trusted", color: C.green } : s >= 50 ? { label: "Standard", color: C.gold } : s >= 20 ? { label: "Risky", color: "#f97316" } : { label: "Restricted", color: C.red };
+const confColor = (v: number) => v >= 80 ? C.green : v >= 60 ? C.gold : "#f97316";
+
+const ITEM_COLORS: Record<string, string> = { portrait: "#c9825a", military: "#6b8c5a", album: "#8b6bae", jewelry: "#be6b8a", documents: "#6b8aae", heirloom: "#b89a6b" };
 const ITEM_EMOJIS: Record<string, string> = { portrait: "🖼️", military: "🏅", album: "📷", jewelry: "💍", documents: "📜", heirloom: "⚱️" };
 
 const ITEMS = [
@@ -135,21 +197,21 @@ const CHAT_ROOMS = [
 ];
 
 const STORIES = [
-  { id: 1, emoji: "👨‍👩‍👧", title: "Martinez Family", sub: "Album returned after 4 years", color: "#8b6f47" },
-  { id: 2, emoji: "🏅", title: "R. Caldwell's Medals", sub: "Vietnam vet's honors found", color: "#4a6741" },
-  { id: 3, emoji: "💍", title: "Emma's Wedding Ring", sub: "Lost in move, back in 3 days", color: "#9e5b6b" },
-  { id: 4, emoji: "⚱️", title: "Hartley Memorial", sub: "Family found father's urn", color: "#6b5b9e" },
+  { id: 1, emoji: "👨‍👩‍👧", title: "Martinez Family", sub: "Album returned after 4 years", color: "#c9825a" },
+  { id: 2, emoji: "🏅", title: "R. Caldwell's Medals", sub: "Vietnam vet's honors found", color: "#6b8c5a" },
+  { id: 3, emoji: "💍", title: "Emma's Wedding Ring", sub: "Lost in move, back in 3 days", color: "#be6b8a" },
+  { id: 4, emoji: "⚱️", title: "Hartley Memorial", sub: "Family found father's urn", color: "#8b6bae" },
 ];
 
 type Item = typeof ITEMS[0];
 type ChatRoom = typeof CHAT_ROOMS[0];
 
 const ItemVisual = ({ category, size = "full", scanning = false }: { category: string; size?: string; scanning?: boolean }) => {
-  const col = ITEM_COLORS[category] || "#8b6f47";
+  const col = ITEM_COLORS[category] || "#c9825a";
   const h = size === "full" ? 200 : size === "sm" ? 54 : 110;
   return (
-    <div style={{ height: h, background: `linear-gradient(135deg,${col}22,${col}44)`, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", flexShrink: 0 }}>
-      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 30% 40%,${col}33,transparent 60%)` }} />
+    <div style={{ height: h, background: `linear-gradient(135deg,${col}33,${col}66)`, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", flexShrink: 0 }}>
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 30% 40%,${col}44,transparent 65%)` }} />
       <span style={{ fontSize: size === "full" ? 56 : size === "sm" ? 22 : 38, position: "relative", zIndex: 1 }}>{ITEM_EMOJIS[category] || "📦"}</span>
       {(scanning || size === "full") && <div className="scanner-overlay" />}
     </div>
@@ -160,8 +222,8 @@ const ConfBar = ({ value, label }: { value: number; label?: string }) => {
   const col = confColor(value);
   return (
     <div>
-      {label && <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5, fontSize: 12, color: "#6b6578" }}><span>{label}</span><span style={{ color: col, fontWeight: 600 }}>{value}%</span></div>}
-      <div style={{ height: 5, background: "#1e1b2e", borderRadius: 99 }}><div style={{ height: "100%", width: `${value}%`, borderRadius: 99, background: `linear-gradient(90deg,${col}88,${col})`, transition: "width .8s ease" }} /></div>
+      {label && <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5, fontSize: 12, color: C.textMut }}><span>{label}</span><span style={{ color: col, fontWeight: 600 }}>{value}%</span></div>}
+      <div style={{ height: 5, background: C.border, borderRadius: 99 }}><div style={{ height: "100%", width: `${value}%`, borderRadius: 99, background: `linear-gradient(90deg,${col}88,${col})`, transition: "width .8s ease" }} /></div>
     </div>
   );
 };
@@ -171,7 +233,7 @@ const TrustRing = ({ score, size = 40 }: { score: number; size?: number }) => {
   const r = size / 2 - 3, circ = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1e1b2e" strokeWidth="3" />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={C.border} strokeWidth="3" />
       <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth="3" strokeDasharray={`${(score / 100) * circ} ${circ}`} strokeLinecap="round" />
     </svg>
   );
@@ -184,26 +246,25 @@ const SplashScreen = ({ onDone }: { onDone: () => void }) => {
     return () => [t1, t2, t3].forEach(clearTimeout);
   }, []);
   return (
-    <div style={{ position: "fixed", inset: 0, background: "#07070e", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", zIndex: 9999 }}>
-      <div style={{ position: "absolute", width: 400, height: 400, background: "radial-gradient(circle,#c9a96e0d,transparent 70%)", top: "5%", left: "50%", transform: "translateX(-50%)" }} />
-      <div style={{ position: "absolute", width: 260, height: 260, background: "radial-gradient(circle,#6b5b9e0d,transparent 70%)", bottom: "10%", left: "5%" }} />
-      <div style={{ opacity: ph >= 1 ? 1 : 0, transition: "opacity .7s", textAlign: "center" }}>
-        <div style={{ width: 80, height: 80, margin: "0 auto 22px", background: "linear-gradient(135deg,#1a1726,#0f0f1a)", border: "1px solid #c9a96e44", borderRadius: 24, display: "flex", alignItems: "center", justifyContent: "center" }} className="pulse-glow">
+    <div style={{ position: "fixed", inset: 0, background: "linear-gradient(155deg, #f7e5d4 0%, #f0cdc8 38%, #d48898 65%, #a84060 100%)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", zIndex: 9999 }}>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 15% 25%, rgba(255,140,80,0.38) 0%, transparent 45%), radial-gradient(ellipse at 85% 15%, rgba(255,180,160,0.42) 0%, transparent 40%), radial-gradient(ellipse at 70% 80%, rgba(200,70,110,0.28) 0%, transparent 44%)", pointerEvents: "none" }} />
+      <div style={{ opacity: ph >= 1 ? 1 : 0, transition: "opacity .7s", textAlign: "center", position: "relative" }}>
+        <div style={{ width: 80, height: 80, margin: "0 auto 22px", background: "rgba(255,248,244,0.9)", border: "1px solid rgba(201,169,110,0.5)", borderRadius: 24, display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(8px)" }} className="pulse-glow">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="16" r="8" stroke="#c9a96e" strokeWidth="2" />
-            <path d="M9 36c0-6.075 4.925-11 11-11s11 4.925 11 11" stroke="#c9a96e" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="29" cy="8" r="3" fill="#c9a96e" opacity=".7" />
-            <line x1="26.5" y1="10" x2="23" y2="13.5" stroke="#c9a96e66" strokeWidth="1.5" />
+            <circle cx="20" cy="16" r="8" stroke={C.gold} strokeWidth="2" />
+            <path d="M9 36c0-6.075 4.925-11 11-11s11 4.925 11 11" stroke={C.gold} strokeWidth="2" strokeLinecap="round" />
+            <circle cx="29" cy="8" r="3" fill={C.gold} opacity=".7" />
+            <line x1="26.5" y1="10" x2="23" y2="13.5" stroke="#c9a96e88" strokeWidth="1.5" />
           </svg>
         </div>
-        <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: 36, fontWeight: 700, color: "#e8e0d5", letterSpacing: "-0.5px" }}>Storage<span style={{ color: "#c9a96e" }}>Connection</span></h1>
-        <p style={{ marginTop: 10, color: "#6b6578", fontSize: 13, letterSpacing: ".1em", textTransform: "uppercase" }}>Reuniting What Was Lost</p>
+        <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: 36, fontWeight: 700, color: "#3d1525", letterSpacing: "-0.5px" }}>Storage<span style={{ color: "#a84060" }}>Connection</span></h1>
+        <p style={{ marginTop: 10, color: "#7a4050", fontSize: 13, letterSpacing: ".1em", textTransform: "uppercase" }}>Reuniting What Was Lost</p>
       </div>
       <div style={{ position: "absolute", bottom: 60, opacity: ph >= 2 ? 1 : 0, transition: "opacity .5s", textAlign: "center" }}>
         <div style={{ display: "flex", gap: 7, justifyContent: "center" }}>
-          {[0, 1, 2].map(i => <div key={i} style={{ width: 7, height: 7, borderRadius: "50%", background: "#c9a96e", animation: `floatDot 1.4s ease ${i * .25}s infinite` }} />)}
+          {[0, 1, 2].map(i => <div key={i} style={{ width: 7, height: 7, borderRadius: "50%", background: C.gold, animation: `floatDot 1.4s ease ${i * .25}s infinite` }} />)}
         </div>
-        <p style={{ marginTop: 14, color: "#4a4458", fontSize: 12 }}>Powered by AI recognition</p>
+        <p style={{ marginTop: 14, color: "#9a6070", fontSize: 12 }}>Powered by AI recognition</p>
       </div>
     </div>
   );
@@ -219,13 +280,13 @@ const Onboarding = ({ onDone }: { onDone: () => void }) => {
   ];
   const s = slides[step];
   return (
-    <div style={{ minHeight: "100vh", background: "#07070e", display: "flex", flexDirection: "column", padding: "32px 28px" }}>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", padding: "32px 28px" }}>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: 28 }}>
-        <div style={{ display: "flex", gap: 7 }}>{slides.map((_, i) => <div key={i} style={{ height: 3, width: i === step ? 28 : 8, borderRadius: 99, background: i <= step ? "#c9a96e" : "#2a2535", transition: "all .3s" }} />)}</div>
+        <div style={{ display: "flex", gap: 7 }}>{slides.map((_, i) => <div key={i} style={{ height: 3, width: i === step ? 28 : 8, borderRadius: 99, background: i <= step ? C.gold : C.border, transition: "all .3s" }} />)}</div>
         <div style={{ fontSize: 80, lineHeight: 1, animation: "pop .4s ease forwards" }} key={step}>{s.emoji}</div>
         <div className="fade-up" key={step + "t"} style={{ animationDelay: ".1s" }}>
-          <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 28, fontWeight: 700, color: "#e8e0d5", marginBottom: 14 }}>{s.title}</h2>
-          <p style={{ color: "#9e94a8", fontSize: 15, lineHeight: 1.75, maxWidth: 300 }}>{s.body}</p>
+          <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 28, fontWeight: 700, color: C.text, marginBottom: 14 }}>{s.title}</h2>
+          <p style={{ color: C.textSec, fontSize: 15, lineHeight: 1.75, maxWidth: 300 }}>{s.body}</p>
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -245,34 +306,34 @@ const AuthScreen = ({ onDone }: { onDone: () => void }) => {
     setErr(""); setLoad(true); setTimeout(() => { setLoad(false); onDone(); }, 1100);
   };
   return (
-    <div style={{ minHeight: "100vh", background: "#07070e", display: "flex", flexDirection: "column", padding: "32px 28px", position: "relative" }}>
-      <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: 350, height: 350, background: "radial-gradient(circle,#c9a96e07,transparent 70%)", pointerEvents: "none" }} />
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", padding: "32px 28px", position: "relative" }}>
+      <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: 350, height: 350, background: "radial-gradient(circle,rgba(201,169,110,0.12),transparent 70%)", pointerEvents: "none" }} />
       <div style={{ marginTop: 48, marginBottom: 36 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-          <div style={{ width: 36, height: 36, background: "#1a1726", border: "1px solid #c9a96e33", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="shield" size={18} color="#c9a96e" /></div>
-          <span style={{ fontSize: 14, color: "#c9a96e", fontWeight: 500 }}>StorageConnection</span>
+          <div style={{ width: 36, height: 36, background: C.card, border: `1px solid ${C.goldBdr}`, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", backdropFilter: "blur(6px)" }}><Icon name="shield" size={18} color={C.gold} /></div>
+          <span style={{ fontSize: 14, color: "#a84060", fontWeight: 500 }}>StorageConnection</span>
         </div>
-        <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: 30, color: "#e8e0d5" }}>{mode === "login" ? "Welcome back." : "Join the mission."}</h1>
-        <p style={{ color: "#6b6578", marginTop: 7, fontSize: 14 }}>{mode === "login" ? "Your search never stopped." : "Every upload matters."}</p>
+        <h1 style={{ fontFamily: "'Playfair Display',serif", fontSize: 30, color: C.text }}>{mode === "login" ? "Welcome back." : "Join the mission."}</h1>
+        <p style={{ color: C.textSec, marginTop: 7, fontSize: 14 }}>{mode === "login" ? "Your search never stopped." : "Every upload matters."}</p>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
         {mode === "register" && <input placeholder="Display name (or stay anonymous)" />}
         <input type="email" placeholder="Email address" value={email} onChange={e => { setEmail(e.target.value); setErr(""); }} />
         <input type="password" placeholder="Password" value={pass} onChange={e => { setPass(e.target.value); setErr(""); }} />
         {mode === "register" && (
-          <div onClick={() => setAnon(v => !v)} style={{ background: "#0f0f1a", border: `1px solid ${anon ? "#c9a96e55" : "#2a2535"}`, borderRadius: 12, padding: 14, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
-            <div style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${anon ? "#c9a96e" : "#2a2535"}`, background: anon ? "#c9a96e22" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", transition: "all .2s" }}>
-              {anon && <Icon name="check" size={11} color="#c9a96e" />}
+          <div onClick={() => setAnon(v => !v)} style={{ background: C.card, border: `1px solid ${anon ? C.goldBdr : C.borderMid}`, borderRadius: 12, padding: 14, display: "flex", alignItems: "center", gap: 12, cursor: "pointer", backdropFilter: "blur(6px)" }}>
+            <div style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${anon ? C.gold : C.borderMid}`, background: anon ? C.goldBg : "transparent", display: "flex", alignItems: "center", justifyContent: "center", transition: "all .2s" }}>
+              {anon && <Icon name="check" size={11} color={C.gold} />}
             </div>
-            <div><div style={{ fontSize: 14, color: "#e8e0d5" }}>Stay fully anonymous</div><div style={{ fontSize: 12, color: "#6b6578" }}>We'll generate a private alias</div></div>
+            <div><div style={{ fontSize: 14, color: C.text }}>Stay fully anonymous</div><div style={{ fontSize: 12, color: C.textMut }}>We'll generate a private alias</div></div>
           </div>
         )}
-        {err && <div style={{ background: "#ef444411", border: "1px solid #ef444440", borderRadius: 10, padding: "10px 14px", fontSize: 13, color: "#ef4444" }}>{err}</div>}
+        {err && <div style={{ background: C.redBg, border: `1px solid ${C.redBdr}`, borderRadius: 10, padding: "10px 14px", fontSize: 13, color: C.red }}>{err}</div>}
         <button className="btn-primary" style={{ marginTop: 8 }} onClick={submit} disabled={loading}>{loading ? "Just a moment…" : mode === "login" ? "Sign In" : "Create Account"}</button>
-        <p style={{ textAlign: "center", color: "#6b6578", fontSize: 13 }}>{mode === "login" ? "Don't have an account? " : "Already a member? "}<span style={{ color: "#c9a96e", cursor: "pointer", fontWeight: 500 }} onClick={() => setMode(m => m === "login" ? "register" : "login")}>{mode === "login" ? "Join us" : "Sign in"}</span></p>
+        <p style={{ textAlign: "center", color: C.textMut, fontSize: 13 }}>{mode === "login" ? "Don't have an account? " : "Already a member? "}<span style={{ color: "#a84060", cursor: "pointer", fontWeight: 500 }} onClick={() => setMode(m => m === "login" ? "register" : "login")}>{mode === "login" ? "Join us" : "Sign in"}</span></p>
         <div style={{ position: "relative", textAlign: "center", margin: "4px 0" }}>
-          <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: 1, background: "#1e1b2e" }} />
-          <span style={{ position: "relative", background: "#07070e", padding: "0 14px", color: "#4a4458", fontSize: 12 }}>or</span>
+          <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: 1, background: C.border }} />
+          <span style={{ position: "relative", background: "rgba(247,229,212,0.9)", padding: "0 14px", color: C.textDim, fontSize: 12 }}>or</span>
         </div>
         <button className="btn-ghost" onClick={onDone}>Continue as Anonymous Guest</button>
       </div>
@@ -293,52 +354,52 @@ const HomeScreen = ({ onItemPress, onSearch }: { onItemPress: (item: Item) => vo
     <div style={{ padding: "16px 0 90px" }}>
       <div style={{ padding: "0 20px 16px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div><p style={{ color: "#6b6578", fontSize: 13 }}>Friday, May 16</p><h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5" }}>Discover Items</h2></div>
+          <div><p style={{ color: C.textMut, fontSize: 13 }}>Friday, May 16</p><h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text }}>Discover Items</h2></div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button onClick={onSearch} style={{ width: 42, height: 42, background: "#0f0f1a", border: "1px solid #2a2535", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><Icon name="filter" size={18} color="#9e94a8" /></button>
-            <div style={{ position: "relative" }}><div style={{ width: 42, height: 42, background: "#0f0f1a", border: "1px solid #2a2535", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><Icon name="bell" size={20} color="#9e94a8" /></div><div style={{ position: "absolute", top: 2, right: 2, width: 8, height: 8, background: "#c9a96e", borderRadius: "50%", border: "1.5px solid #07070e" }} /></div>
+            <button onClick={onSearch} style={{ width: 42, height: 42, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", backdropFilter: "blur(6px)" }}><Icon name="filter" size={18} color={C.textSec} /></button>
+            <div style={{ position: "relative" }}><div style={{ width: 42, height: 42, background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", backdropFilter: "blur(6px)" }}><Icon name="bell" size={20} color={C.textSec} /></div><div style={{ position: "absolute", top: 2, right: 2, width: 8, height: 8, background: C.gold, borderRadius: "50%", border: "1.5px solid rgba(247,229,212,0.9)" }} /></div>
           </div>
         </div>
-        <div style={{ marginTop: 14, position: "relative" }}><div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }}><Icon name="search" size={16} color="#4a4458" /></div><input placeholder="Search by name, location, type…" style={{ paddingLeft: 42 }} value={q} onChange={e => setQ(e.target.value)} /></div>
+        <div style={{ marginTop: 14, position: "relative" }}><div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }}><Icon name="search" size={16} color={C.textDim} /></div><input placeholder="Search by name, location, type…" style={{ paddingLeft: 42 }} value={q} onChange={e => setQ(e.target.value)} /></div>
       </div>
       <div style={{ padding: "0 20px", marginBottom: 16 }}>
         <div style={{ display: "flex", gap: 10 }}>
           {[{ n: "18,432", l: "Items Found" }, { n: "2,847", l: "Reunited" }, { n: "94%", l: "AI Accuracy" }].map(s => (
-            <div key={s.l} style={{ flex: 1, background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 14, padding: "10px 8px", textAlign: "center" }}>
-              <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 17, color: "#c9a96e", fontWeight: 700 }}>{s.n}</div>
-              <div style={{ fontSize: 10, color: "#6b6578", marginTop: 2 }}>{s.l}</div>
+            <div key={s.l} style={{ flex: 1, background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: "10px 8px", textAlign: "center", backdropFilter: "blur(6px)" }}>
+              <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 17, color: C.gold, fontWeight: 700 }}>{s.n}</div>
+              <div style={{ fontSize: 10, color: C.textMut, marginTop: 2 }}>{s.l}</div>
             </div>
           ))}
         </div>
       </div>
       <div style={{ display: "flex", gap: 8, padding: "0 20px", marginBottom: 16, overflowX: "auto", scrollbarWidth: "none" }}>
-        {filters.map(f => <button key={f} onClick={() => setFilter(f)} style={{ background: filter === f ? "#c9a96e" : "#0f0f1a", color: filter === f ? "#07070e" : "#9e94a8", border: `1px solid ${filter === f ? "#c9a96e" : "#2a2535"}`, borderRadius: 99, padding: "7px 16px", fontSize: 13, fontWeight: filter === f ? 600 : 400, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'DM Sans',sans-serif", transition: "all .2s" }}>{f}</button>)}
+        {filters.map(f => <button key={f} onClick={() => setFilter(f)} style={{ background: filter === f ? C.gold : C.card, color: filter === f ? "#fff8f0" : C.textSec, border: `1px solid ${filter === f ? C.gold : C.borderMid}`, borderRadius: 99, padding: "7px 16px", fontSize: 13, fontWeight: filter === f ? 600 : 400, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "'DM Sans',sans-serif", transition: "all .2s", backdropFilter: "blur(4px)" }}>{f}</button>)}
       </div>
       <div style={{ padding: "0 20px", marginBottom: 18 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}><h3 style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5" }}>Recovery Stories</h3><span style={{ fontSize: 12, color: "#c9a96e", cursor: "pointer" }}>View all →</span></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}><h3 style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Recovery Stories</h3><span style={{ fontSize: 12, color: "#a84060", cursor: "pointer" }}>View all →</span></div>
         <div style={{ display: "flex", gap: 12, overflowX: "auto", scrollbarWidth: "none", paddingBottom: 4 }}>
           {STORIES.map(s => (
             <div key={s.id} className="story-card">
-              <div style={{ height: 85, background: `linear-gradient(135deg,${s.color}33,${s.color}55)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34, position: "relative" }}>
+              <div style={{ height: 85, background: `linear-gradient(135deg,${s.color}44,${s.color}77)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 34, position: "relative" }}>
                 {s.emoji}
-                <div style={{ position: "absolute", top: 7, right: 7, background: "#4ade8022", border: "1px solid #4ade8055", borderRadius: 99, padding: "2px 7px", fontSize: 10, color: "#4ade80", fontWeight: 600 }}>RETURNED</div>
+                <div style={{ position: "absolute", top: 7, right: 7, background: C.greenBg, border: `1px solid ${C.greenBdr}`, borderRadius: 99, padding: "2px 7px", fontSize: 10, color: C.green, fontWeight: 600 }}>RETURNED</div>
               </div>
-              <div style={{ padding: "9px 10px", background: "#0f0f1a", border: "1px solid #1e1b2e", borderTop: "none", borderRadius: "0 0 16px 16px" }}>
-                <div style={{ fontSize: 12, fontWeight: 600, color: "#e8e0d5", lineHeight: 1.3 }}>{s.title}</div>
-                <div style={{ fontSize: 11, color: "#6b6578", marginTop: 3, lineHeight: 1.4 }}>{s.sub}</div>
+              <div style={{ padding: "9px 10px", background: C.card, border: `1px solid ${C.border}`, borderTop: "none", borderRadius: "0 0 16px 16px" }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: C.text, lineHeight: 1.3 }}>{s.title}</div>
+                <div style={{ fontSize: 11, color: C.textMut, marginTop: 3, lineHeight: 1.4 }}>{s.sub}</div>
               </div>
             </div>
           ))}
         </div>
       </div>
       {filtered.some(i => i.urgent) && (
-        <div style={{ margin: "0 20px 16px", background: "linear-gradient(135deg,#c9a96e0d,#c9a96e1a)", border: "1px solid #c9a96e33", borderRadius: 16, padding: "13px 16px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
+        <div style={{ margin: "0 20px 16px", background: C.goldBg, border: `1px solid ${C.goldBdr}`, borderRadius: 16, padding: "13px 16px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", backdropFilter: "blur(6px)" }}>
           <span style={{ fontSize: 22 }}>⚡</span>
-          <div><div style={{ fontSize: 13, fontWeight: 600, color: "#c9a96e" }}>{filtered.filter(i => i.urgent).length} Urgent Matches Near You</div><div style={{ fontSize: 12, color: "#9e94a8" }}>Items may be resold within 48h</div></div>
+          <div><div style={{ fontSize: 13, fontWeight: 600, color: C.gold }}>{ filtered.filter(i => i.urgent).length} Urgent Matches Near You</div><div style={{ fontSize: 12, color: C.textSec }}>Items may be resold within 48h</div></div>
         </div>
       )}
       {filtered.length === 0 ? (
-        <div style={{ textAlign: "center", padding: "48px 20px", color: "#6b6578" }}><div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div><p>No items match your search.</p></div>
+        <div style={{ textAlign: "center", padding: "48px 20px", color: C.textMut }}><div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div><p>No items match your search.</p></div>
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "0 20px" }}>
           {filtered.map((item, i) => (
@@ -348,24 +409,24 @@ const HomeScreen = ({ onItemPress, onSearch }: { onItemPress: (item: Item) => vo
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 5 }}>
-                      {item.urgent && <span style={{ background: "#ef444418", border: "1px solid #ef444440", color: "#ef4444", fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 700 }}>URGENT</span>}
-                      <span style={{ background: "#c9a96e18", border: "1px solid #c9a96e33", color: "#c9a96e", fontSize: 10, padding: "2px 8px", borderRadius: 99 }}>{item.type}</span>
+                      {item.urgent && <span style={{ background: C.redBg, border: `1px solid ${C.redBdr}`, color: C.red, fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 700 }}>URGENT</span>}
+                      <span style={{ background: C.goldBg, border: `1px solid ${C.goldBdr}`, color: C.gold, fontSize: 10, padding: "2px 8px", borderRadius: 99 }}>{item.type}</span>
                     </div>
-                    <h3 style={{ fontSize: 16, fontWeight: 600, color: "#e8e0d5" }}>{item.title}</h3>
+                    <h3 style={{ fontSize: 16, fontWeight: 600, color: C.text }}>{item.title}</h3>
                   </div>
                   <div style={{ textAlign: "right", marginLeft: 12 }}>
                     <div style={{ fontSize: 22, fontWeight: 700, color: confColor(item.confidence), fontFamily: "'Playfair Display',serif" }}>{item.confidence}%</div>
-                    <div style={{ fontSize: 10, color: "#6b6578" }}>match</div>
+                    <div style={{ fontSize: 10, color: C.textMut }}>match</div>
                   </div>
                 </div>
-                <p style={{ fontSize: 13, color: "#9e94a8", lineHeight: 1.6, marginBottom: 10 }}>{item.desc}</p>
+                <p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6, marginBottom: 10 }}>{item.desc}</p>
                 <ConfBar value={item.confidence} />
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 4, color: "#6b6578", fontSize: 12 }}><Icon name="pin" size={12} color="#6b6578" /><span>{item.location} · {item.distance}</span></div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 4, color: "#6b6578", fontSize: 12 }}><Icon name="user" size={12} color="#6b6578" /><span>{item.uploader}</span></div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 4, color: C.textMut, fontSize: 12 }}><Icon name="pin" size={12} color={C.textMut} /><span>{item.location} · {item.distance}</span></div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 4, color: C.textMut, fontSize: 12 }}><Icon name="user" size={12} color={C.textMut} /><span>{item.uploader}</span></div>
                 </div>
                 <div style={{ display: "flex", gap: 6, marginTop: 9, flexWrap: "wrap" }}>
-                  {item.tags.map(t => <span key={t} style={{ fontSize: 11, color: "#6b6578", background: "#1e1b2e", borderRadius: 6, padding: "2px 8px" }}>#{t}</span>)}
+                  {item.tags.map(t => <span key={t} className="badge-chip">#{t}</span>)}
                 </div>
               </div>
             </div>
@@ -385,50 +446,50 @@ const ItemDetail = ({ item, onBack, onChat, onClaim }: { item: Item; onBack: () 
     <div style={{ paddingBottom: 100 }}>
       <div style={{ position: "relative" }}>
         <ItemVisual category={item.category} size="full" />
-        <button onClick={onBack} style={{ position: "absolute", top: 16, left: 16, width: 40, height: 40, background: "#07070ecc", border: "1px solid #2a2535", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><Icon name="back" size={18} color="#e8e0d5" /></button>
-        <button onClick={() => setSaved(v => !v)} style={{ position: "absolute", top: 16, right: 60, width: 40, height: 40, background: "#07070ecc", border: `1px solid ${saved ? "#c9a96e55" : "#2a2535"}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><Icon name="bookmark" size={16} color={saved ? "#c9a96e" : "#9e94a8"} /></button>
-        <div style={{ position: "absolute", top: 16, right: 16, background: "#07070ecc", border: "1px solid #2a2535", borderRadius: 10, padding: "6px 12px", fontSize: 13 }}><span style={{ color: confColor(item.confidence), fontWeight: 700 }}>{item.confidence}%</span><span style={{ color: "#6b6578" }}> match</span></div>
+        <button onClick={onBack} style={{ position: "absolute", top: 16, left: 16, width: 40, height: 40, background: "rgba(255,244,240,0.88)", border: `1px solid ${C.borderMid}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", backdropFilter: "blur(6px)" }}><Icon name="back" size={18} color={C.text} /></button>
+        <button onClick={() => setSaved(v => !v)} style={{ position: "absolute", top: 16, right: 60, width: 40, height: 40, background: "rgba(255,244,240,0.88)", border: `1px solid ${saved ? C.goldBdr : C.borderMid}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", backdropFilter: "blur(6px)" }}><Icon name="bookmark" size={16} color={saved ? C.gold : C.textSec} /></button>
+        <div style={{ position: "absolute", top: 16, right: 16, background: "rgba(255,244,240,0.88)", border: `1px solid ${C.borderMid}`, borderRadius: 10, padding: "6px 12px", fontSize: 13, backdropFilter: "blur(6px)" }}><span style={{ color: confColor(item.confidence), fontWeight: 700 }}>{item.confidence}%</span><span style={{ color: C.textMut }}> match</span></div>
       </div>
       <div style={{ padding: "20px 20px 0" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-          {item.urgent && <span style={{ background: "#ef444418", border: "1px solid #ef444440", color: "#ef4444", fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 700 }}>URGENT</span>}
-          <span style={{ background: "#c9a96e18", color: "#c9a96e", fontSize: 11, padding: "2px 9px", borderRadius: 99 }}>{item.type}</span>
+          {item.urgent && <span style={{ background: C.redBg, border: `1px solid ${C.redBdr}`, color: C.red, fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 700 }}>URGENT</span>}
+          <span style={{ background: C.goldBg, color: C.gold, fontSize: 11, padding: "2px 9px", borderRadius: 99, border: `1px solid ${C.goldBdr}` }}>{item.type}</span>
         </div>
-        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5", marginBottom: 10 }}>{item.title}</h2>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, color: "#9e94a8", fontSize: 13, flexWrap: "wrap" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 5 }}><Icon name="pin" size={13} color="#9e94a8" />{item.location}</span>
-          <span style={{ color: "#4a4458" }}>·</span><span>{item.distance} away</span>
-          <span style={{ color: "#4a4458" }}>·</span><span>{item.time}</span>
+        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text, marginBottom: 10 }}>{item.title}</h2>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, color: C.textSec, fontSize: 13, flexWrap: "wrap" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: 5 }}><Icon name="pin" size={13} color={C.textSec} />{item.location}</span>
+          <span style={{ color: C.textDim }}>·</span><span>{item.distance} away</span>
+          <span style={{ color: C.textDim }}>·</span><span>{item.time}</span>
         </div>
-        <p style={{ color: "#9e94a8", fontSize: 14, lineHeight: 1.8, marginBottom: 20 }}>{item.desc}</p>
-        <div style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 18, padding: 18, marginBottom: 16 }}>
+        <p style={{ color: C.textSec, fontSize: 14, lineHeight: 1.8, marginBottom: 20 }}>{item.desc}</p>
+        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, padding: 18, marginBottom: 16, backdropFilter: "blur(6px)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <div style={{ width: 30, height: 30, background: "#c9a96e11", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="ai" size={15} color="#c9a96e" /></div>
-            <div><div style={{ fontSize: 13, fontWeight: 600, color: "#c9a96e" }}>AI Recognition Report</div><div style={{ fontSize: 11, color: "#6b6578" }}>Combined score: {item.confidence}%</div></div>
+            <div style={{ width: 30, height: 30, background: C.goldBg, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="ai" size={15} color={C.gold} /></div>
+            <div><div style={{ fontSize: 13, fontWeight: 600, color: C.gold }}>AI Recognition Report</div><div style={{ fontSize: 11, color: C.textMut }}>Combined score: {item.confidence}%</div></div>
           </div>
           {aiRows.map(r => (
             <div key={r.label} style={{ marginBottom: 12 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: "#6b6578", marginBottom: 5 }}><span>{r.icon} {r.label}</span><span style={{ color: confColor(r.val), fontWeight: 600 }}>{r.val}%</span></div>
-              <div style={{ height: 4, background: "#1e1b2e", borderRadius: 99 }}><div style={{ height: "100%", width: `${r.val}%`, borderRadius: 99, background: `linear-gradient(90deg,${confColor(r.val)}88,${confColor(r.val)})` }} /></div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, color: C.textMut, marginBottom: 5 }}><span>{r.icon} {r.label}</span><span style={{ color: confColor(r.val), fontWeight: 600 }}>{r.val}%</span></div>
+              <div style={{ height: 4, background: C.border, borderRadius: 99 }}><div style={{ height: "100%", width: `${r.val}%`, borderRadius: 99, background: `linear-gradient(90deg,${confColor(r.val)}88,${confColor(r.val)})` }} /></div>
             </div>
           ))}
         </div>
-        <div style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 18, padding: 16, marginBottom: 16, display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 46, height: 46, background: "#1a1726", borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${tier.color}44`, flexShrink: 0 }}><Icon name="user" size={22} color={tier.color} /></div>
+        <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 18, padding: 16, marginBottom: 16, display: "flex", alignItems: "center", gap: 12, backdropFilter: "blur(6px)" }}>
+          <div style={{ width: 46, height: 46, background: C.cardInner, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${tier.color}44`, flexShrink: 0 }}><Icon name="user" size={22} color={tier.color} /></div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5" }}>{item.uploader}</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}><span style={{ fontSize: 12, color: tier.color }}>{tier.label}</span><span style={{ color: "#4a4458" }}>·</span><span style={{ fontSize: 12, color: "#6b6578" }}>Trust {item.trust}/100</span></div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>{item.uploader}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 3 }}><span style={{ fontSize: 12, color: tier.color }}>{tier.label}</span><span style={{ color: C.textDim }}>·</span><span style={{ fontSize: 12, color: C.textMut }}>Trust {item.trust}/100</span></div>
           </div>
           <TrustRing score={item.trust} size={42} />
         </div>
         <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 20 }}>{item.tags.map(t => <span key={t} className="badge-chip">#{t}</span>)}</div>
         <div style={{ marginBottom: 22 }}>
-          <h3 style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5", marginBottom: 12 }}>Similar Matches Found</h3>
+          <h3 style={{ fontSize: 14, fontWeight: 600, color: C.text, marginBottom: 12 }}>Similar Matches Found</h3>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {related.map(m => (
-              <div key={m.id} style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 14, padding: "12px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
-                <div style={{ width: 42, height: 42, background: `${ITEM_COLORS[m.category] || "#8b6f47"}22`, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>{ITEM_EMOJIS[m.category]}</div>
-                <div style={{ flex: 1 }}><div style={{ fontSize: 13, color: "#e8e0d5", fontWeight: 500 }}>{m.title}</div><div style={{ fontSize: 12, color: "#6b6578", marginTop: 2 }}>{m.distance} · {m.time}</div></div>
+              <div key={m.id} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: "12px 14px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", backdropFilter: "blur(4px)" }}>
+                <div style={{ width: 42, height: 42, background: `${ITEM_COLORS[m.category] || "#c9825a"}22`, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>{ITEM_EMOJIS[m.category]}</div>
+                <div style={{ flex: 1 }}><div style={{ fontSize: 13, color: C.text, fontWeight: 500 }}>{m.title}</div><div style={{ fontSize: 12, color: C.textMut, marginTop: 2 }}>{m.distance} · {m.time}</div></div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: confColor(m.confidence) }}>{m.confidence}%</div>
               </div>
             ))}
@@ -436,7 +497,7 @@ const ItemDetail = ({ item, onBack, onChat, onClaim }: { item: Item; onBack: () 
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <button className="btn-primary" onClick={onChat}>💬  Message Finder Anonymously</button>
-          <button className="btn-ghost" onClick={() => { setClaimed(v => !v); if (!claimed && onClaim) onClaim(); }} style={{ borderColor: claimed ? "#4ade8055" : undefined, color: claimed ? "#4ade80" : undefined }}>
+          <button className="btn-ghost" onClick={() => { setClaimed(v => !v); if (!claimed && onClaim) onClaim(); }} style={{ borderColor: claimed ? C.greenBdr : undefined, color: claimed ? C.green : undefined }}>
             {claimed ? "✅  Ownership Claim Submitted" : "🛡️  Submit Ownership Claim"}
           </button>
         </div>
@@ -453,14 +514,14 @@ const UploadScreen = () => {
   const reset = () => { setStep(0); setUploaded(false); setDone(false); setDesc(""); setLoc(""); setCat(null); setUrgent(false); };
   if (step === 2) return (
     <div style={{ minHeight: "80vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 32, textAlign: "center" }}>
-      {!done ? (<><div style={{ width: 60, height: 60, border: "3px solid #c9a96e33", borderTopColor: "#c9a96e", borderRadius: "50%", animation: "spin 1s linear infinite", marginBottom: 20 }} /><p style={{ color: "#9e94a8", fontSize: 15 }}>Running AI analysis…</p><p style={{ color: "#6b6578", fontSize: 12, marginTop: 6 }}>Scanning faces, objects, and text</p></>) : (
+      {!done ? (<><div style={{ width: 60, height: 60, border: `3px solid ${C.goldBdr}`, borderTopColor: C.gold, borderRadius: "50%", animation: "spin 1s linear infinite", marginBottom: 20 }} /><p style={{ color: C.textSec, fontSize: 15 }}>Running AI analysis…</p><p style={{ color: C.textMut, fontSize: 12, marginTop: 6 }}>Scanning faces, objects, and text</p></>) : (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", animation: "pop .35s ease forwards" }}>
-          <div style={{ width: 80, height: 80, background: "#4ade8018", border: "2px solid #4ade8044", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}><Icon name="check" size={36} color="#4ade80" /></div>
-          <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5", marginBottom: 10 }}>Upload Complete!</h2>
-          <p style={{ color: "#9e94a8", lineHeight: 1.7, maxWidth: 260, marginBottom: 24 }}>AI found <strong style={{ color: "#c9a96e" }}>3 potential matches</strong>. We'll notify you as more uploads arrive.</p>
-          <div style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 16, padding: "14px 20px", marginBottom: 24, width: "100%", maxWidth: 280 }}>
+          <div style={{ width: 80, height: 80, background: C.greenBg, border: `2px solid ${C.greenBdr}`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}><Icon name="check" size={36} color={C.green} /></div>
+          <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text, marginBottom: 10 }}>Upload Complete!</h2>
+          <p style={{ color: C.textSec, lineHeight: 1.7, maxWidth: 260, marginBottom: 24 }}>AI found <strong style={{ color: "#a84060" }}>3 potential matches</strong>. We'll notify you as more uploads arrive.</p>
+          <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 16, padding: "14px 20px", marginBottom: 24, width: "100%", maxWidth: 280, backdropFilter: "blur(6px)" }}>
             {[["Face scan", "1 face · 91% conf.", "✅"], ["Objects", "Photo album, frame", "✅"], ["Text found", "'Summer 1987, love Mom'", "✅"], ["Matches", "3 found", "🔍"]].map(([k, v, ic]) => (
-              <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 7 }}><span style={{ color: "#6b6578" }}>{k}</span><span style={{ color: "#e8e0d5" }}>{ic} {v}</span></div>
+              <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 7 }}><span style={{ color: C.textMut }}>{k}</span><span style={{ color: C.text }}>{ic} {v}</span></div>
             ))}
           </div>
           <button className="btn-primary" style={{ maxWidth: 240 }} onClick={reset}>Upload Another Item</button>
@@ -470,42 +531,42 @@ const UploadScreen = () => {
   );
   return (
     <div style={{ padding: "20px 20px 90px" }}>
-      <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5", marginBottom: 4 }}>Upload an Item</h2>
-      <p style={{ color: "#6b6578", fontSize: 13, marginBottom: 24 }}>Help reunite someone with what was lost</p>
+      <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text, marginBottom: 4 }}>Upload an Item</h2>
+      <p style={{ color: C.textMut, fontSize: 13, marginBottom: 24 }}>Help reunite someone with what was lost</p>
       <div style={{ display: "flex", alignItems: "center", marginBottom: 28 }}>
         {["Photo", "Details", "Submit"].map((s, i) => (
           <div key={s} style={{ display: "flex", alignItems: "center", flex: 1 }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1 }}>
-              <div style={{ width: 30, height: 30, borderRadius: "50%", background: i <= step ? "#c9a96e" : "#1e1b2e", border: `2px solid ${i <= step ? "#c9a96e" : "#2a2535"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: i <= step ? "#07070e" : "#6b6578", fontWeight: 700, transition: "all .3s" }}>
-                {i < step ? <Icon name="check" size={13} color="#07070e" /> : i + 1}
+              <div style={{ width: 30, height: 30, borderRadius: "50%", background: i <= step ? C.gold : C.card, border: `2px solid ${i <= step ? C.gold : C.borderMid}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: i <= step ? "#fff8f0" : C.textMut, fontWeight: 700, transition: "all .3s" }}>
+                {i < step ? <Icon name="check" size={13} color="#fff8f0" /> : i + 1}
               </div>
-              <div style={{ fontSize: 11, color: i <= step ? "#c9a96e" : "#4a4458", marginTop: 5, fontWeight: i === step ? 600 : 400 }}>{s}</div>
+              <div style={{ fontSize: 11, color: i <= step ? C.gold : C.textDim, marginTop: 5, fontWeight: i === step ? 600 : 400 }}>{s}</div>
             </div>
-            {i < 2 && <div style={{ height: 1, flex: 1, background: i < step ? "#c9a96e55" : "#1e1b2e", marginBottom: 20, transition: "background .3s" }} />}
+            {i < 2 && <div style={{ height: 1, flex: 1, background: i < step ? C.goldBdr : C.border, marginBottom: 20, transition: "background .3s" }} />}
           </div>
         ))}
       </div>
       {step === 0 && (
         <div className="fade-up">
           {!uploaded ? (
-            <><div style={{ background: "#0f0f1a", border: "2px dashed #2a2535", borderRadius: 20, padding: 32, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: 16 }}>
-              <div style={{ width: 56, height: 56, background: "#1a1726", borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}><Icon name="upload" size={26} color="#6b6578" /></div>
-              <p style={{ color: "#9e94a8", fontSize: 14, marginBottom: 6 }}>Drag & drop or choose a photo</p><p style={{ color: "#4a4458", fontSize: 12 }}>JPG, PNG · Max 20MB</p>
+            <><div style={{ background: C.card, border: `2px dashed ${C.borderMid}`, borderRadius: 20, padding: 32, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: 16, backdropFilter: "blur(6px)" }}>
+              <div style={{ width: 56, height: 56, background: C.cardInner, borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}><Icon name="upload" size={26} color={C.textMut} /></div>
+              <p style={{ color: C.textSec, fontSize: 14, marginBottom: 6 }}>Drag & drop or choose a photo</p><p style={{ color: C.textDim, fontSize: 12 }}>JPG, PNG · Max 20MB</p>
             </div>
               <div style={{ display: "flex", gap: 10 }}>
-                <button className="btn-ghost" onClick={handleUpload} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icon name="camera" size={16} color="#9e94a8" /> Camera</button>
-                <button className="btn-ghost" onClick={handleUpload} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icon name="img" size={16} color="#9e94a8" /> Gallery</button>
+                <button className="btn-ghost" onClick={handleUpload} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icon name="camera" size={16} color={C.textSec} /> Camera</button>
+                <button className="btn-ghost" onClick={handleUpload} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icon name="img" size={16} color={C.textSec} /> Gallery</button>
               </div></>
           ) : (
-            <div style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 20, overflow: "hidden" }}>
-              <div style={{ position: "relative", height: 180, background: "linear-gradient(135deg,#8b6f4733,#8b6f4755)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 20, overflow: "hidden", backdropFilter: "blur(6px)" }}>
+              <div style={{ position: "relative", height: 180, background: "linear-gradient(135deg,#c9825a33,#c9825a55)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <span style={{ fontSize: 60 }}>🖼️</span>{scanning && <div className="scanner-overlay" />}
               </div>
               <div style={{ padding: 16 }}>
-                {scanning ? (<div style={{ display: "flex", alignItems: "center", gap: 10 }}><div style={{ width: 18, height: 18, border: "2px solid #c9a96e33", borderTopColor: "#c9a96e", borderRadius: "50%", animation: "spin 1s linear infinite", flexShrink: 0 }} /><span style={{ fontSize: 13, color: "#c9a96e" }}>AI analyzing image…</span></div>) : (
+                {scanning ? (<div style={{ display: "flex", alignItems: "center", gap: 10 }}><div style={{ width: 18, height: 18, border: `2px solid ${C.goldBdr}`, borderTopColor: C.gold, borderRadius: "50%", animation: "spin 1s linear infinite", flexShrink: 0 }} /><span style={{ fontSize: 13, color: C.gold }}>AI analyzing image…</span></div>) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
                     {[["Faces detected", "1 face · 91% conf.", "✅"], ["Objects", "Photo album, frame", "✅"], ["Text found", "'Summer 1987, love Mom'", "✅"]].map(([k, v, ic]) => (
-                      <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}><span style={{ color: "#6b6578" }}>{k}</span><span style={{ color: "#e8e0d5" }}>{ic} {v}</span></div>
+                      <div key={k} style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}><span style={{ color: C.textMut }}>{k}</span><span style={{ color: C.text }}>{ic} {v}</span></div>
                     ))}
                   </div>
                 )}
@@ -516,19 +577,19 @@ const UploadScreen = () => {
       )}
       {step === 1 && (
         <div className="fade-up" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div><label style={{ fontSize: 13, color: "#9e94a8", marginBottom: 7, display: "block" }}>Description *</label><textarea rows={3} placeholder="Describe what you found — names, dates, emotional context helps…" value={desc} onChange={e => setDesc(e.target.value)} /></div>
-          <div><label style={{ fontSize: 13, color: "#9e94a8", marginBottom: 7, display: "block" }}>Where was it found? *</label><input placeholder="City, State (e.g. Phoenix, AZ)" value={loc} onChange={e => setLoc(e.target.value)} /></div>
+          <div><label style={{ fontSize: 13, color: C.textSec, marginBottom: 7, display: "block" }}>Description *</label><textarea rows={3} placeholder="Describe what you found — names, dates, emotional context helps…" value={desc} onChange={e => setDesc(e.target.value)} /></div>
+          <div><label style={{ fontSize: 13, color: C.textSec, marginBottom: 7, display: "block" }}>Where was it found? *</label><input placeholder="City, State (e.g. Phoenix, AZ)" value={loc} onChange={e => setLoc(e.target.value)} /></div>
           <div>
-            <label style={{ fontSize: 13, color: "#9e94a8", marginBottom: 10, display: "block" }}>Item category</label>
+            <label style={{ fontSize: 13, color: C.textSec, marginBottom: 10, display: "block" }}>Item category</label>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {["Photo/Album", "Jewelry", "Military", "Documents", "Trophy", "Heirloom", "Other"].map(c => (
-                <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? "#c9a96e22" : "#0f0f1a", border: `1px solid ${cat === c ? "#c9a96e55" : "#2a2535"}`, borderRadius: 99, padding: "7px 14px", fontSize: 13, color: cat === c ? "#c9a96e" : "#9e94a8", cursor: "pointer", fontFamily: "'DM Sans',sans-serif", transition: "all .2s" }}>{c}</button>
+                <button key={c} onClick={() => setCat(c)} style={{ background: cat === c ? C.goldBg : C.card, border: `1px solid ${cat === c ? C.goldBdr : C.borderMid}`, borderRadius: 99, padding: "7px 14px", fontSize: 13, color: cat === c ? C.gold : C.textSec, cursor: "pointer", fontFamily: "'DM Sans',sans-serif", transition: "all .2s", backdropFilter: "blur(4px)" }}>{c}</button>
               ))}
             </div>
           </div>
-          <div onClick={() => setUrgent(v => !v)} style={{ background: "#0f0f1a", border: `1px solid ${urgent ? "#ef444433" : "#2a2535"}`, borderRadius: 12, padding: 14, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
-            <div style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${urgent ? "#ef4444" : "#2a2535"}`, background: urgent ? "#ef444422" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{urgent && <Icon name="check" size={11} color="#ef4444" />}</div>
-            <div><div style={{ fontSize: 14, color: "#e8e0d5" }}>Mark as Urgent</div><div style={{ fontSize: 12, color: "#6b6578" }}>This item may be discarded or resold soon</div></div>
+          <div onClick={() => setUrgent(v => !v)} style={{ background: C.card, border: `1px solid ${urgent ? C.redBdr : C.borderMid}`, borderRadius: 12, padding: 14, display: "flex", alignItems: "center", gap: 12, cursor: "pointer", backdropFilter: "blur(4px)" }}>
+            <div style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${urgent ? C.red : C.borderMid}`, background: urgent ? C.redBg : "transparent", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{urgent && <Icon name="check" size={11} color={C.red} />}</div>
+            <div><div style={{ fontSize: 14, color: C.text }}>Mark as Urgent</div><div style={{ fontSize: 12, color: C.textMut }}>This item may be discarded or resold soon</div></div>
           </div>
           <button className="btn-primary" onClick={handleSubmit} disabled={!desc || !loc} style={{ marginTop: 4 }}>Submit & Find Matches →</button>
         </div>
@@ -540,28 +601,28 @@ const UploadScreen = () => {
 const ChatListScreen = ({ onOpenRoom }: { onOpenRoom: (room: ChatRoom) => void }) => (
   <div style={{ padding: "20px 20px 90px" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-      <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5" }}>Messages</h2>
-      <div style={{ background: "#c9a96e22", border: "1px solid #c9a96e44", borderRadius: 99, padding: "4px 12px", fontSize: 12, color: "#c9a96e" }}>{CHAT_ROOMS.reduce((a, r) => a + r.unread, 0)} unread</div>
+      <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text }}>Messages</h2>
+      <div style={{ background: C.goldBg, border: `1px solid ${C.goldBdr}`, borderRadius: 99, padding: "4px 12px", fontSize: 12, color: C.gold }}>{CHAT_ROOMS.reduce((a, r) => a + r.unread, 0)} unread</div>
     </div>
-    <p style={{ color: "#6b6578", fontSize: 13, marginBottom: 22 }}>All conversations are anonymous & encrypted</p>
+    <p style={{ color: C.textMut, fontSize: 13, marginBottom: 22 }}>All conversations are anonymous & encrypted</p>
     <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
       {CHAT_ROOMS.map((room, i) => (
-        <div key={room.id} className="fade-up" style={{ animationDelay: `${i * .07}s`, background: "#0f0f1a", border: `1px solid ${room.unread ? "#c9a96e22" : "#1e1b2e"}`, borderRadius: 16, padding: "14px 16px", display: "flex", gap: 12, alignItems: "center", cursor: "pointer", transition: "all .2s" }} onClick={() => onOpenRoom(room)}>
+        <div key={room.id} className="fade-up" style={{ animationDelay: `${i * .07}s`, background: C.card, border: `1px solid ${room.unread ? C.goldBdr : C.border}`, borderRadius: 16, padding: "14px 16px", display: "flex", gap: 12, alignItems: "center", cursor: "pointer", transition: "all .2s", backdropFilter: "blur(6px)" }} onClick={() => onOpenRoom(room)}>
           <div style={{ position: "relative", flexShrink: 0 }}>
-            <div style={{ width: 48, height: 48, background: "#1a1726", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #2a2535" }}><Icon name="user" size={22} color="#c9a96e" /></div>
-            {room.online && <div style={{ position: "absolute", bottom: 2, right: 2, width: 10, height: 10, background: "#4ade80", borderRadius: "50%", border: "2px solid #0f0f1a" }} />}
+            <div style={{ width: 48, height: 48, background: C.cardInner, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${C.borderMid}` }}><Icon name="user" size={22} color={C.gold} /></div>
+            {room.online && <div style={{ position: "absolute", bottom: 2, right: 2, width: 10, height: 10, background: C.green, borderRadius: "50%", border: "2px solid rgba(255,248,244,0.9)" }} />}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}><span style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5" }}>{room.name}</span><span style={{ fontSize: 11, color: "#4a4458" }}>{room.time}</span></div>
-            <div style={{ fontSize: 12, color: "#c9a96e", marginBottom: 3 }}>{room.match}% match · {room.item}</div>
-            <div style={{ fontSize: 13, color: "#6b6578", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{room.lastMsg}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 3 }}><span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>{room.name}</span><span style={{ fontSize: 11, color: C.textDim }}>{room.time}</span></div>
+            <div style={{ fontSize: 12, color: C.gold, marginBottom: 3 }}>{room.match}% match · {room.item}</div>
+            <div style={{ fontSize: 13, color: C.textMut, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{room.lastMsg}</div>
           </div>
-          {room.unread > 0 && <div style={{ width: 20, height: 20, background: "#c9a96e", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#07070e", flexShrink: 0 }}>{room.unread}</div>}
+          {room.unread > 0 && <div style={{ width: 20, height: 20, background: C.gold, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, color: "#fff8f0", flexShrink: 0 }}>{room.unread}</div>}
         </div>
       ))}
     </div>
-    <div style={{ marginTop: 24, textAlign: "center", color: "#4a4458", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-      <Icon name="lock" size={13} color="#4a4458" />End-to-end encrypted
+    <div style={{ marginTop: 24, textAlign: "center", color: C.textDim, fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+      <Icon name="lock" size={13} color={C.textDim} />End-to-end encrypted
     </div>
   </div>
 );
@@ -580,33 +641,33 @@ const ChatRoom = ({ room, onBack }: { room: ChatRoom | null; onBack: () => void 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, typing]);
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "calc(100vh - 60px)" }}>
-      <div style={{ padding: "14px 16px", background: "#0f0f1a", borderBottom: "1px solid #1e1b2e", display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
-        <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, flexShrink: 0 }}><Icon name="back" size={20} color="#9e94a8" /></button>
-        <div style={{ width: 40, height: 40, background: "#1a1726", borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid #2a2535", flexShrink: 0 }}><Icon name="user" size={20} color="#c9a96e" /></div>
+      <div style={{ padding: "14px 16px", background: C.nav, borderBottom: `1px solid ${C.border}`, display: "flex", alignItems: "center", gap: 12, flexShrink: 0, backdropFilter: "blur(8px)" }}>
+        <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 4, flexShrink: 0 }}><Icon name="back" size={20} color={C.textSec} /></button>
+        <div style={{ width: 40, height: 40, background: C.cardInner, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", border: `1px solid ${C.borderMid}`, flexShrink: 0 }}><Icon name="user" size={20} color={C.gold} /></div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5" }}>{room?.name || "Anonymous_Finder_7"}</div>
-          <div style={{ fontSize: 12, color: "#4ade80", display: "flex", alignItems: "center", gap: 4 }}><div style={{ width: 6, height: 6, borderRadius: "50%", background: "#4ade80" }} />Online · Trust 87</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>{room?.name || "Anonymous_Finder_7"}</div>
+          <div style={{ fontSize: 12, color: C.green, display: "flex", alignItems: "center", gap: 4 }}><div style={{ width: 6, height: 6, borderRadius: "50%", background: C.green }} />Online · Trust 87</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 5, background: "#1a1726", border: "1px solid #1e1b2e", borderRadius: 99, padding: "4px 10px", fontSize: 11, color: "#6b6578", flexShrink: 0 }}><Icon name="lock" size={11} color="#c9a96e" />Encrypted</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 5, background: C.cardInner, border: `1px solid ${C.border}`, borderRadius: 99, padding: "4px 10px", fontSize: 11, color: C.textMut, flexShrink: 0 }}><Icon name="lock" size={11} color={C.gold} />Encrypted</div>
       </div>
-      <div style={{ padding: "10px 16px", background: "#0a0a14", borderBottom: "1px solid #1e1b2e", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-        <div style={{ width: 32, height: 32, background: "#8b6f4722", borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🖼️</div>
-        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 12, color: "#9e94a8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Discussing: <span style={{ color: "#c9a96e" }}>{room?.item || "Family Portrait — 1987"}</span></div><div style={{ fontSize: 11, color: "#4a4458" }}>{room?.match || 94}% match</div></div>
+      <div style={{ padding: "10px 16px", background: C.cardAlt, borderBottom: `1px solid ${C.border}`, display: "flex", alignItems: "center", gap: 10, flexShrink: 0, backdropFilter: "blur(6px)" }}>
+        <div style={{ width: 32, height: 32, background: "rgba(201,130,90,0.18)", borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🖼️</div>
+        <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 12, color: C.textSec, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>Discussing: <span style={{ color: C.gold }}>{room?.item || "Family Portrait — 1987"}</span></div><div style={{ fontSize: 11, color: C.textDim }}>{room?.match || 94}% match</div></div>
       </div>
       <div style={{ flex: 1, overflowY: "auto", padding: "16px", display: "flex", flexDirection: "column", gap: 10 }}>
-        <div style={{ textAlign: "center", fontSize: 11, color: "#4a4458", marginBottom: 8 }}>End-to-end encrypted · Today</div>
+        <div style={{ textAlign: "center", fontSize: 11, color: C.textDim, marginBottom: 8 }}>End-to-end encrypted · Today</div>
         {msgs.map(m => (
           <div key={m.id} style={{ display: "flex", flexDirection: "column", alignItems: m.sent ? "flex-end" : "flex-start" }}>
             <div className={`msg-bubble ${m.sent ? "sent" : "recv"}`}>{m.text}</div>
-            <span style={{ fontSize: 11, color: "#4a4458", marginTop: 3 }}>{m.time}</span>
+            <span style={{ fontSize: 11, color: C.textDim, marginTop: 3 }}>{m.time}</span>
           </div>
         ))}
-        {typing && <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "11px 15px", background: "#1a1726", borderRadius: 18, borderBottomLeftRadius: 4, width: "fit-content" }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 6, height: 6, background: "#6b6578", borderRadius: "50%", animation: `floatDot 1s ease ${i * .2}s infinite` }} />)}</div>}
+        {typing && <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "11px 15px", background: C.cardInner, borderRadius: 18, borderBottomLeftRadius: 4, width: "fit-content", border: `1px solid ${C.border}` }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 6, height: 6, background: C.textDim, borderRadius: "50%", animation: `floatDot 1s ease ${i * .2}s infinite` }} />)}</div>}
         <div ref={endRef} />
       </div>
-      <div style={{ padding: "12px 16px", background: "#0f0f1a", borderTop: "1px solid #1e1b2e", display: "flex", gap: 10, alignItems: "center", flexShrink: 0 }}>
+      <div style={{ padding: "12px 16px", background: C.nav, borderTop: `1px solid ${C.border}`, display: "flex", gap: 10, alignItems: "center", flexShrink: 0, backdropFilter: "blur(8px)" }}>
         <input placeholder="Type a message…" value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === "Enter" && send()} style={{ flex: 1 }} />
-        <button onClick={send} style={{ width: 44, height: 44, background: input.trim() ? "#c9a96e" : "#1e1b2e", border: "none", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "background .2s", flexShrink: 0 }}><Icon name="send" size={17} color={input.trim() ? "#07070e" : "#4a4458"} /></button>
+        <button onClick={send} style={{ width: 44, height: 44, background: input.trim() ? C.gold : C.card, border: `1px solid ${input.trim() ? C.gold : C.borderMid}`, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all .2s", flexShrink: 0 }}><Icon name="send" size={17} color={input.trim() ? "#fff8f0" : C.textDim} /></button>
       </div>
     </div>
   );
@@ -618,16 +679,16 @@ const NotificationsScreen = () => {
   return (
     <div style={{ padding: "20px 20px 90px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#e8e0d5" }}>Notifications</h2>
-        {unread > 0 && <button onClick={() => setNotifs(n => n.map(x => ({ ...x, read: true })))} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#c9a96e" }}>Mark all read</button>}
+        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.text }}>Notifications</h2>
+        {unread > 0 && <button onClick={() => setNotifs(n => n.map(x => ({ ...x, read: true })))} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 13, color: "#a84060" }}>Mark all read</button>}
       </div>
-      <p style={{ color: "#6b6578", fontSize: 13, marginBottom: 22 }}>{unread > 0 ? `${unread} unread` : "All caught up ✓"}</p>
+      <p style={{ color: C.textMut, fontSize: 13, marginBottom: 22 }}>{unread > 0 ? `${unread} unread` : "All caught up ✓"}</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
         {notifs.map((n, i) => (
-          <div key={n.id} className="fade-up" style={{ animationDelay: `${i * .06}s`, background: "#0f0f1a", border: `1px solid ${n.read ? "#1e1b2e" : "#c9a96e22"}`, borderRadius: 16, padding: "14px 16px", display: "flex", gap: 13, alignItems: "flex-start", cursor: "pointer" }} onClick={() => setNotifs(ns => ns.map(x => x.id === n.id ? { ...x, read: true } : x))}>
-            <div style={{ width: 44, height: 44, background: n.read ? "#1a1726" : "#c9a96e0d", borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>{n.icon}</div>
-            <div style={{ flex: 1 }}><div style={{ fontSize: 14, fontWeight: 600, color: n.read ? "#9e94a8" : "#e8e0d5" }}>{n.title}</div><div style={{ fontSize: 13, color: "#6b6578", marginTop: 3, lineHeight: 1.5 }}>{n.desc}</div><div style={{ fontSize: 11, color: "#4a4458", marginTop: 5 }}>{n.time}</div></div>
-            {!n.read && <div style={{ width: 8, height: 8, background: "#c9a96e", borderRadius: "50%", flexShrink: 0, marginTop: 5 }} />}
+          <div key={n.id} className="fade-up" style={{ animationDelay: `${i * .06}s`, background: C.card, border: `1px solid ${n.read ? C.border : C.goldBdr}`, borderRadius: 16, padding: "14px 16px", display: "flex", gap: 13, alignItems: "flex-start", cursor: "pointer", backdropFilter: "blur(6px)" }} onClick={() => setNotifs(ns => ns.map(x => x.id === n.id ? { ...x, read: true } : x))}>
+            <div style={{ width: 44, height: 44, background: n.read ? C.cardInner : C.goldBg, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>{n.icon}</div>
+            <div style={{ flex: 1 }}><div style={{ fontSize: 14, fontWeight: 600, color: n.read ? C.textSec : C.text }}>{n.title}</div><div style={{ fontSize: 13, color: C.textMut, marginTop: 3, lineHeight: 1.5 }}>{n.desc}</div><div style={{ fontSize: 11, color: C.textDim, marginTop: 5 }}>{n.time}</div></div>
+            {!n.read && <div style={{ width: 8, height: 8, background: C.gold, borderRadius: "50%", flexShrink: 0, marginTop: 5 }} />}
           </div>
         ))}
       </div>
@@ -644,44 +705,44 @@ const SearchScreen = ({ onBack, onItemPress }: { onBack: () => void; onItemPress
   return (
     <div style={{ padding: "20px 20px 90px" }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 20 }}>
-        <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 4 }}><Icon name="back" size={22} color="#9e94a8" /></button>
+        <button onClick={onBack} style={{ background: "none", border: "none", cursor: "pointer", padding: 4 }}><Icon name="back" size={22} color={C.textSec} /></button>
         <div style={{ flex: 1, position: "relative" }}>
-          <div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }}><Icon name="search" size={16} color="#4a4458" /></div>
+          <div style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)" }}><Icon name="search" size={16} color={C.textDim} /></div>
           <input ref={inputRef} placeholder="Search items, names, locations…" style={{ paddingLeft: 42 }} value={q} onChange={e => setQ(e.target.value)} />
         </div>
-        {q && <button onClick={() => setQ("")} style={{ background: "none", border: "none", cursor: "pointer" }}><Icon name="x" size={18} color="#6b6578" /></button>}
+        {q && <button onClick={() => setQ("")} style={{ background: "none", border: "none", cursor: "pointer" }}><Icon name="x" size={18} color={C.textMut} /></button>}
       </div>
       {!q && (
         <>
           <div style={{ marginBottom: 22 }}>
-            <h3 style={{ fontSize: 13, color: "#6b6578", textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 12 }}>Categories</h3>
+            <h3 style={{ fontSize: 13, color: C.textMut, textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 12 }}>Categories</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {["Photos", "Jewelry", "Military", "Albums", "Documents", "Heirlooms"].map(c => (
-                <button key={c} style={{ background: "#0f0f1a", border: "1px solid #2a2535", borderRadius: 99, padding: "8px 16px", fontSize: 13, color: "#9e94a8", cursor: "pointer", fontFamily: "'DM Sans',sans-serif" }}>{c}</button>
+                <button key={c} style={{ background: C.card, border: `1px solid ${C.borderMid}`, borderRadius: 99, padding: "8px 16px", fontSize: 13, color: C.textSec, cursor: "pointer", fontFamily: "'DM Sans',sans-serif", backdropFilter: "blur(4px)" }}>{c}</button>
               ))}
             </div>
           </div>
-          <h3 style={{ fontSize: 13, color: "#6b6578", textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 12 }}>Recent Searches</h3>
+          <h3 style={{ fontSize: 13, color: C.textMut, textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 12 }}>Recent Searches</h3>
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            {recent.map(r => <div key={r} onClick={() => setQ(r)} className="search-result-item"><Icon name="search" size={16} color="#6b6578" /><span style={{ fontSize: 14, color: "#9e94a8" }}>{r}</span></div>)}
+            {recent.map(r => <div key={r} onClick={() => setQ(r)} className="search-result-item"><Icon name="search" size={16} color={C.textMut} /><span style={{ fontSize: 14, color: C.textSec }}>{r}</span></div>)}
           </div>
         </>
       )}
       {results.length > 0 && (
         <div>
-          <p style={{ fontSize: 13, color: "#6b6578", marginBottom: 14 }}>{results.length} results for "{q}"</p>
+          <p style={{ fontSize: 13, color: C.textMut, marginBottom: 14 }}>{results.length} results for "{q}"</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {results.map(item => (
               <div key={item.id} className="search-result-item" onClick={() => onItemPress(item)}>
-                <div style={{ width: 50, height: 50, background: `${ITEM_COLORS[item.category] || "#8b6f47"}22`, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>{ITEM_EMOJIS[item.category]}</div>
-                <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14, fontWeight: 600, color: "#e8e0d5", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.title}</div><div style={{ fontSize: 12, color: "#6b6578", marginTop: 2 }}>{item.location} · {item.distance}</div></div>
+                <div style={{ width: 50, height: 50, background: `${ITEM_COLORS[item.category] || "#c9825a"}22`, borderRadius: 13, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>{ITEM_EMOJIS[item.category]}</div>
+                <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontSize: 14, fontWeight: 600, color: C.text, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.title}</div><div style={{ fontSize: 12, color: C.textMut, marginTop: 2 }}>{item.location} · {item.distance}</div></div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: confColor(item.confidence) }}>{item.confidence}%</div>
               </div>
             ))}
           </div>
         </div>
       )}
-      {q.length > 1 && results.length === 0 && <div style={{ textAlign: "center", padding: "48px 20px", color: "#6b6578" }}><div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div><p>No results for "{q}"</p></div>}
+      {q.length > 1 && results.length === 0 && <div style={{ textAlign: "center", padding: "48px 20px", color: C.textMut }}><div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div><p>No results for "{q}"</p></div>}
     </div>
   );
 };
@@ -694,65 +755,65 @@ const ProfileScreen = () => {
   const r = 46, circ = 2 * Math.PI * r;
   return (
     <div style={{ padding: "20px 20px 90px" }}>
-      <div style={{ background: "linear-gradient(135deg,#0f0f1a,#1a1726)", border: "1px solid #2a2535", borderRadius: 22, padding: 22, marginBottom: 18, textAlign: "center" }}>
-        <div style={{ width: 76, height: 76, background: "#1a1726", borderRadius: "50%", border: `2px solid ${tier.color}55`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px", position: "relative" }} className="pulse-glow">
+      <div style={{ background: "linear-gradient(135deg,rgba(255,248,244,0.9),rgba(255,235,225,0.85))", border: `1px solid ${C.borderMid}`, borderRadius: 22, padding: 22, marginBottom: 18, textAlign: "center", backdropFilter: "blur(8px)" }}>
+        <div style={{ width: 76, height: 76, background: C.cardInner, borderRadius: "50%", border: `2px solid ${tier.color}66`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px", position: "relative" }} className="pulse-glow">
           <Icon name="user" size={34} color={tier.color} />
-          <div style={{ position: "absolute", bottom: 4, right: 4, width: 16, height: 16, background: "#4ade80", borderRadius: "50%", border: "2px solid #0f0f1a" }} />
+          <div style={{ position: "absolute", bottom: 4, right: 4, width: 16, height: 16, background: C.green, borderRadius: "50%", border: "2px solid rgba(255,248,244,0.9)" }} />
         </div>
-        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 22, color: "#e8e0d5" }}>Anonymous_Finder_7</h2>
-        <p style={{ fontSize: 13, color: "#6b6578", marginTop: 3 }}>Member since Jan 2024 · Phoenix, AZ</p>
+        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 22, color: C.text }}>Anonymous_Finder_7</h2>
+        <p style={{ fontSize: 13, color: C.textMut, marginTop: 3 }}>Member since Jan 2024 · Phoenix, AZ</p>
         <div style={{ margin: "18px auto", width: 110, height: 110, position: "relative" }}>
           <svg viewBox="0 0 110 110" style={{ transform: "rotate(-90deg)" }}>
-            <circle cx="55" cy="55" r={r} fill="none" stroke="#1e1b2e" strokeWidth="9" />
+            <circle cx="55" cy="55" r={r} fill="none" stroke={C.border} strokeWidth="9" />
             <circle cx="55" cy="55" r={r} fill="none" stroke={tier.color} strokeWidth="9" strokeDasharray={`${(score / 100) * circ} ${circ}`} strokeLinecap="round" />
           </svg>
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 28, fontWeight: 700, color: tier.color }}>{score}</div>
-            <div style={{ fontSize: 10, color: "#6b6578", letterSpacing: ".08em" }}>TRUST</div>
+            <div style={{ fontSize: 10, color: C.textMut, letterSpacing: ".08em" }}>TRUST</div>
           </div>
         </div>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${tier.color}11`, border: `1px solid ${tier.color}44`, borderRadius: 99, padding: "6px 16px", fontSize: 13, color: tier.color, fontWeight: 600 }}><Icon name="shield" size={13} color={tier.color} /> {tier.label} Member</div>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: `${tier.color}18`, border: `1px solid ${tier.color}55`, borderRadius: 99, padding: "6px 16px", fontSize: 13, color: tier.color, fontWeight: 600 }}><Icon name="shield" size={13} color={tier.color} /> {tier.label} Member</div>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, marginBottom: 18 }}>
         {[{ n: 24, l: "Uploads" }, { n: 8, l: "Matches" }, { n: 3, l: "Reunited" }].map(s => (
-          <div key={s.l} style={{ background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 14, padding: "14px 10px", textAlign: "center" }}><div style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: "#c9a96e" }}>{s.n}</div><div style={{ fontSize: 11, color: "#6b6578", marginTop: 2 }}>{s.l}</div></div>
+          <div key={s.l} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 14, padding: "14px 10px", textAlign: "center", backdropFilter: "blur(6px)" }}><div style={{ fontFamily: "'Playfair Display',serif", fontSize: 24, color: C.gold }}>{s.n}</div><div style={{ fontSize: 11, color: C.textMut, marginTop: 2 }}>{s.l}</div></div>
         ))}
       </div>
-      <div style={{ display: "flex", background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 12, padding: 4, marginBottom: 18 }}>
+      <div style={{ display: "flex", background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 4, marginBottom: 18, backdropFilter: "blur(6px)" }}>
         {["overview", "badges", "activity"].map(t => (
-          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "8px", background: tab === t ? "#1a1726" : "transparent", border: tab === t ? "1px solid #2a2535" : "1px solid transparent", borderRadius: 9, fontSize: 13, color: tab === t ? "#e8e0d5" : "#6b6578", cursor: "pointer", fontFamily: "'DM Sans',sans-serif", transition: "all .2s", textTransform: "capitalize" }}>{t}</button>
+          <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: "8px", background: tab === t ? C.cardInner : "transparent", border: `1px solid ${tab === t ? C.borderMid : "transparent"}`, borderRadius: 9, fontSize: 13, color: tab === t ? C.text : C.textMut, cursor: "pointer", fontFamily: "'DM Sans',sans-serif", transition: "all .2s", textTransform: "capitalize" }}>{t}</button>
         ))}
       </div>
       {tab === "overview" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {menuItems.map(s => (
-            <div key={s.label} style={{ padding: "15px 16px", background: "#0f0f1a", borderRadius: 12, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", color: "#e8e0d5", fontSize: 14, border: "1px solid #1e1b2e" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}><div style={{ width: 34, height: 34, background: "#1a1726", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name={s.icon} size={16} color="#c9a96e" /></div><span>{s.label}</span></div>
-              <Icon name="arrow" size={15} color="#4a4458" />
+            <div key={s.label} style={{ padding: "15px 16px", background: C.card, borderRadius: 12, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", color: C.text, fontSize: 14, border: `1px solid ${C.border}`, backdropFilter: "blur(6px)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}><div style={{ width: 34, height: 34, background: C.cardInner, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name={s.icon} size={16} color={C.gold} /></div><span>{s.label}</span></div>
+              <Icon name="arrow" size={15} color={C.textDim} />
             </div>
           ))}
-          <div style={{ padding: "15px 16px", background: "#0f0f1a", borderRadius: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 12, border: "1px solid #1e1b2e", color: "#ef4444", fontSize: 14 }}>
-            <div style={{ width: 34, height: 34, background: "#ef444411", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="x" size={16} color="#ef4444" /></div>Sign Out
+          <div style={{ padding: "15px 16px", background: C.card, borderRadius: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 12, border: `1px solid ${C.border}`, color: C.red, fontSize: 14, backdropFilter: "blur(6px)" }}>
+            <div style={{ width: 34, height: 34, background: C.redBg, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="x" size={16} color={C.red} /></div>Sign Out
           </div>
         </div>
       )}
       {tab === "badges" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {badges.map(b => (
-            <div key={b.label} style={{ background: "#0f0f1a", border: "1px solid #c9a96e22", borderRadius: 14, padding: "14px 16px", display: "flex", alignItems: "center", gap: 14 }}>
-              <div style={{ width: 48, height: 48, background: "#c9a96e0d", border: "1px solid #c9a96e33", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>{b.icon}</div>
-              <div><div style={{ fontSize: 14, fontWeight: 600, color: "#c9a96e" }}>{b.label}</div><div style={{ fontSize: 12, color: "#6b6578", marginTop: 3 }}>{b.desc}</div></div>
+            <div key={b.label} style={{ background: C.card, border: `1px solid ${C.goldBdr}`, borderRadius: 14, padding: "14px 16px", display: "flex", alignItems: "center", gap: 14, backdropFilter: "blur(6px)" }}>
+              <div style={{ width: 48, height: 48, background: C.goldBg, border: `1px solid ${C.goldBdr}`, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>{b.icon}</div>
+              <div><div style={{ fontSize: 14, fontWeight: 600, color: C.gold }}>{b.label}</div><div style={{ fontSize: 12, color: C.textMut, marginTop: 3 }}>{b.desc}</div></div>
             </div>
           ))}
-          <div style={{ textAlign: "center", padding: 20, color: "#4a4458", fontSize: 13, border: "1px dashed #2a2535", borderRadius: 14 }}>2 more badges to unlock</div>
+          <div style={{ textAlign: "center", padding: 20, color: C.textDim, fontSize: 13, border: `1px dashed ${C.borderMid}`, borderRadius: 14 }}>2 more badges to unlock 🏆</div>
         </div>
       )}
       {tab === "activity" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {[{ t: "Uploaded 'Wedding Ring + Locket'", s: "5h ago", ic: "📤" }, { t: "Match found: Family Portrait 1987", s: "3h ago", ic: "🔍" }, { t: "Chat started with Anonymous_Finder_7", s: "2h ago", ic: "💬" }, { t: "Badge earned: Trusted Finder", s: "1d ago", ic: "🏅" }, { t: "Saved search created", s: "2d ago", ic: "🔖" }].map((a, i) => (
-            <div key={i} style={{ display: "flex", gap: 12, padding: "12px 14px", background: "#0f0f1a", border: "1px solid #1e1b2e", borderRadius: 12 }}>
+            <div key={i} style={{ display: "flex", gap: 12, padding: "12px 14px", background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, backdropFilter: "blur(6px)" }}>
               <span style={{ fontSize: 18 }}>{a.ic}</span>
-              <div><div style={{ fontSize: 13, color: "#e8e0d5" }}>{a.t}</div><div style={{ fontSize: 11, color: "#4a4458", marginTop: 3 }}>{a.s}</div></div>
+              <div><div style={{ fontSize: 13, color: C.text }}>{a.t}</div><div style={{ fontSize: 11, color: C.textDim, marginTop: 3 }}>{a.s}</div></div>
             </div>
           ))}
         </div>
@@ -767,30 +828,30 @@ const VerificationModal = ({ onClose }: { onClose: () => void }) => {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-sheet" onClick={e => e.stopPropagation()}>
-        <div style={{ width: 40, height: 4, background: "#2a2535", borderRadius: 2, margin: "0 auto 20px" }} />
+        <div style={{ width: 40, height: 4, background: C.borderMid, borderRadius: 2, margin: "0 auto 20px" }} />
         {step === 0 && (<>
-          <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: "#e8e0d5", marginBottom: 8 }}>Submit Ownership Claim</h3>
-          <p style={{ fontSize: 13, color: "#6b6578", marginBottom: 20, lineHeight: 1.6 }}>Describe how this item belongs to you. Our team will review and the finder will be notified.</p>
+          <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: C.text, marginBottom: 8 }}>Submit Ownership Claim</h3>
+          <p style={{ fontSize: 13, color: C.textMut, marginBottom: 20, lineHeight: 1.6 }}>Describe how this item belongs to you. Our team will review and the finder will be notified.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <div><label style={{ fontSize: 12, color: "#9e94a8", marginBottom: 7, display: "block" }}>Your statement *</label><textarea rows={4} placeholder="This item was my grandmother's. She stored it at this facility before passing in 2020…" value={statement} onChange={e => setStatement(e.target.value)} /></div>
-            <button className="btn-ghost" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: "#9e94a8" }}><Icon name="upload" size={15} color="#9e94a8" /> Attach proof documents (optional)</button>
+            <div><label style={{ fontSize: 12, color: C.textSec, marginBottom: 7, display: "block" }}>Your statement *</label><textarea rows={4} placeholder="This item was my grandmother's. She stored it at this facility before passing in 2020…" value={statement} onChange={e => setStatement(e.target.value)} /></div>
+            <button className="btn-ghost" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Icon name="upload" size={15} color={C.textSec} /> Attach proof documents (optional)</button>
             <button className="btn-primary" onClick={() => setStep(1)} disabled={!statement.trim()}>Continue →</button>
           </div>
         </>)}
         {step === 1 && (<>
-          <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: "#e8e0d5", marginBottom: 16 }}>Review & Submit</h3>
-          <div style={{ background: "#1a1726", border: "1px solid #2a2535", borderRadius: 14, padding: 14, marginBottom: 16 }}><p style={{ fontSize: 13, color: "#9e94a8", lineHeight: 1.6 }}>{statement}</p></div>
-          <div style={{ background: "#c9a96e0a", border: "1px solid #c9a96e22", borderRadius: 12, padding: "12px 14px", marginBottom: 18, fontSize: 12, color: "#9e94a8", lineHeight: 1.6 }}>False claims may result in trust score penalties and account suspension.</div>
+          <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: C.text, marginBottom: 16 }}>Review & Submit</h3>
+          <div style={{ background: C.cardInner, border: `1px solid ${C.borderMid}`, borderRadius: 14, padding: 14, marginBottom: 16 }}><p style={{ fontSize: 13, color: C.textSec, lineHeight: 1.6 }}>{statement}</p></div>
+          <div style={{ background: C.goldBg, border: `1px solid ${C.goldBdr}`, borderRadius: 12, padding: "12px 14px", marginBottom: 18, fontSize: 12, color: C.textSec, lineHeight: 1.6 }}>False claims may result in trust score penalties and account suspension.</div>
           <div style={{ display: "flex", gap: 10 }}>
             <button className="btn-ghost" style={{ flex: 1 }} onClick={() => setStep(0)}>Edit</button>
-            <button onClick={submit} disabled={submitting} style={{ flex: 2, background: "linear-gradient(135deg,#c9a96e,#e8c87a)", border: "none", borderRadius: 14, color: "#07070e", fontWeight: 600, fontSize: 15, cursor: "pointer", padding: "14px" }}>{submitting ? "Submitting…" : "Submit Claim"}</button>
+            <button onClick={submit} disabled={submitting} style={{ flex: 2, background: `linear-gradient(135deg,${C.gold},#e8c87a)`, border: "none", borderRadius: 14, color: "#fff8f0", fontWeight: 600, fontSize: 15, cursor: "pointer", padding: "14px" }}>{submitting ? "Submitting…" : "Submit Claim"}</button>
           </div>
         </>)}
         {step === 2 && (
           <div style={{ textAlign: "center", padding: "20px 0" }}>
-            <div style={{ width: 68, height: 68, background: "#4ade8018", border: "2px solid #4ade8044", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}><Icon name="check" size={30} color="#4ade80" /></div>
-            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: "#e8e0d5", marginBottom: 8 }}>Claim Submitted!</h3>
-            <p style={{ fontSize: 14, color: "#9e94a8", lineHeight: 1.7, maxWidth: 280, margin: "0 auto 22px" }}>Our team reviews within 24–48 hours. You'll be notified when there's an update.</p>
+            <div style={{ width: 68, height: 68, background: C.greenBg, border: `2px solid ${C.greenBdr}`, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px" }}><Icon name="check" size={30} color={C.green} /></div>
+            <h3 style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, color: C.text, marginBottom: 8 }}>Claim Submitted!</h3>
+            <p style={{ fontSize: 14, color: C.textSec, lineHeight: 1.7, maxWidth: 280, margin: "0 auto 22px" }}>Our team reviews within 24–48 hours. You'll be notified when there's an update.</p>
             <button className="btn-primary" onClick={onClose}>Done</button>
           </div>
         )}
@@ -841,15 +902,15 @@ export default function App() {
       {screen === "onboarding" && <Onboarding onDone={() => setScreen("auth")} />}
       {screen === "auth" && <AuthScreen onDone={() => setScreen("main")} />}
       {screen === "main" && (
-        <div style={{ maxWidth: 430, margin: "0 auto", position: "relative", minHeight: "100vh", background: "#07070e" }}>
+        <div style={{ maxWidth: 430, margin: "0 auto", position: "relative", minHeight: "100vh" }}>
           <div style={{ overflowY: "auto", height: "100vh" }}>{renderContent()}</div>
           {showNav && (
-            <div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 430, background: "#09090fee", backdropFilter: "blur(18px)", borderTop: "1px solid #1e1b2e", padding: "8px 4px 14px", display: "flex", justifyContent: "space-around", zIndex: 200 }}>
+            <div style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 430, background: C.nav, backdropFilter: "blur(18px)", borderTop: `1px solid ${C.border}`, padding: "8px 4px 14px", display: "flex", justifyContent: "space-around", zIndex: 200 }}>
               {tabs.map(t => (
                 <button key={t.id} className={`tab-btn ${tab === t.id ? "active" : ""}`} onClick={() => switchTab(t.id)}>
                   <div style={{ position: "relative" }}>
-                    <Icon name={t.icon} size={23} color={tab === t.id ? "#c9a96e" : "#6b6578"} />
-                    {t.id === "notifications" && notifCount > 0 && <div style={{ position: "absolute", top: -2, right: -2, width: 8, height: 8, background: "#c9a96e", borderRadius: "50%", border: "1.5px solid #09090f" }} />}
+                    <Icon name={t.icon} size={23} color={tab === t.id ? C.gold : C.textMut} />
+                    {t.id === "notifications" && notifCount > 0 && <div style={{ position: "absolute", top: -2, right: -2, width: 8, height: 8, background: C.gold, borderRadius: "50%", border: "1.5px solid rgba(255,240,233,0.95)" }} />}
                   </div>
                   <span style={{ fontSize: 10 }}>{t.label}</span>
                   {tab === t.id && <div className="nav-indicator" />}
