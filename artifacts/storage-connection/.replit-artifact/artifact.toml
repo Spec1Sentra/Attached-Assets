@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "StorageConnection"
+version = "1.0.0"
+id = "artifacts/storage-connection"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22256
+
+[services.development]
+run = "pnpm --filter @workspace/storage-connection run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/storage-connection", "run", "build" ]
+publicDir = "artifacts/storage-connection/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22256"
+BASE_PATH = "/"
